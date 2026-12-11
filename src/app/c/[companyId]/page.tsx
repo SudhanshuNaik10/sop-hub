@@ -15,21 +15,21 @@ export default async function SopList(props: {
 
   return (
     <>
-      <form className="row">
-        <input type="search" name="q" defaultValue={q} placeholder="Search titles and content" aria-label="Search" />
+      <form className="row search-bar">
+        <input type="search" name="q" defaultValue={q} placeholder="Search titles and content..." aria-label="Search" />
         <button>Search</button>
       </form>
       {found && <p className="muted">{found.length} result(s), best match first. <Link href={`/c/${companyId}`}>Clear</Link></p>}
       {found?.map((r) => (
         <div key={r.id} className="card">
-          <Link href={href(r.id)}>{r.title}</Link>
+          <Link href={href(r.id)}><strong>{r.title}</strong></Link>
           <div className="muted">{r.snippet}</div>
         </div>
       ))}
-      {!found && all.length === 0 && <p>No SOPs yet.</p>}
+      {!found && all.length === 0 && <div className="card muted">No SOPs yet.</div>}
       {all.map((s) => (
         <div key={s.id} className="card row">
-          <Link href={href(s.id)}>{s.title}</Link>
+          <Link href={href(s.id)}><strong>{s.title}</strong></Link>
           <span className="spacer" />
           {admin && s.archived && <span className="badge">archived</span>}
           {admin && s.published_version_no === null && <span className="badge">draft</span>}

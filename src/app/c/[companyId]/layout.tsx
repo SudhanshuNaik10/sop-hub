@@ -13,9 +13,9 @@ export default async function CompanyLayout(props: { children: ReactNode; params
     <>
       <header className="top">
         <Link href="/">SOP Hub</Link>
-        <span>{membership.companyName}</span>
+        <span className="pill">{membership.companyName}</span>
         <span className="spacer" />
-        <span>{user.name} ({membership.role})</span>
+        <span className="pill">{user.name} · {membership.role}</span>
         <LogoutButton />
       </header>
       <main>

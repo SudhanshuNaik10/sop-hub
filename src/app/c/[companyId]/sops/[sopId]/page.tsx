@@ -19,9 +19,9 @@ export default async function SopView(props: { params: Promise<{ companyId: stri
       </p>
       {admin && (
         <p className="row">
-          <Link href={`${base}/edit`}>Edit</Link>
-          <Link href={`${base}/history`}>History</Link>
-          <a href={`/api/companies/${companyId}/sops/${sopId}/acknowledgements?format=csv`}>Download acknowledgements</a>
+          <Link className="button secondary" href={`${base}/edit`}>Edit</Link>
+          <Link className="button secondary" href={`${base}/history`}>History</Link>
+          <a className="button secondary" href={`/api/companies/${companyId}/sops/${sopId}/acknowledgements?format=csv`}>Download acknowledgements</a>
         </p>
       )}
       <article className="card content">{sop.body}</article>

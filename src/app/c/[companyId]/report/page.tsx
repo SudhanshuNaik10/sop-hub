@@ -21,7 +21,14 @@ export default async function Report(props: {
               <td><Link href={`/c/${companyId}/sops/${r.sopId}`}>{r.title}</Link></td>
               <td>v{r.versionNo}</td>
               <td>{r.acknowledged} / {r.eligible}</td>
-              <td>{r.percent}%</td>
+              <td>
+                <span className="progress">
+                  <span className="progress-track">
+                    <span className="progress-fill" style={{ width: `${Math.min(100, Math.max(0, r.percent))}%` }} />
+                  </span>
+                  <span>{r.percent}%</span>
+                </span>
+              </td>
             </tr>
           ))}
         </tbody>
