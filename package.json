@@ -1,0 +1,42 @@
+{
+  "name": "sop-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "local": "tsx scripts/local.ts",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "migrate": "tsx scripts/migrate.ts",
+    "seed": "tsx scripts/seed.ts",
+    "seed:load": "tsx scripts/seed-load.ts",
+    "worker": "tsx scripts/worker.ts",
+    "loadtest": "tsx scripts/loadtest.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "next": "^15.5.29",
+    "nodemailer": "^10.6.6",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/autocannon": "^7.12.7",
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autocannon": "^9.0.0",
+    "embedded-postgres": "^16.16.0-beta.19",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,52 @@
+# Local use only. The passwords here are throwaway values for a laptop.
+x-app: &app
+  build: .
+  image: sop-hub
+  environment: &env
+    DATABASE_URL: postgres://sop_app:local_app_password@db:5432/sophub
+    APP_URL: http://localhost:3000
+    SMTP_URL: smtp://mail:1025
+    CRON_SECRET: local-cron-secret
+    REMINDER_INTERVAL_SECONDS: 60
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: local_owner_password
+      POSTGRES_DB: sophub
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U postgres -d sophub"]
+      interval: 3s
+      retries: 20
+
+  mail:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8025:8025"]
+
+  setup:
+    <<: *app
+    environment:
+      <<: *env
+      ADMIN_DATABASE_URL: postgres://postgres:local_owner_password@db:5432/sophub
+      APP_DB_PASSWORD: local_app_password
+    command: sh -c "npm run migrate && npm run seed"
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    <<: *app
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+  worker:
+    <<: *app
+    command: npm run worker
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+volumes:
+  data:

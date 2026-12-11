@@ -1,0 +1,30 @@
+:root { --accent: #0f766e; --line: #d9dee3; --muted: #5f6b76; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f8f9; color: #17212b; line-height: 1.5; }
+a { color: var(--accent); }
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+header.top { background: var(--accent); color: #fff; padding: 10px 16px; display: flex; gap: 16px; align-items: center; }
+header.top a { color: #fff; text-decoration: none; font-weight: 600; }
+header.top .spacer { flex: 1; }
+nav.tabs { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.row .spacer { flex: 1; }
+.muted { color: var(--muted); font-size: 14px; }
+.badge { font-size: 12px; border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; }
+.badge.ok { border-color: var(--accent); color: var(--accent); }
+.badge.todo { border-color: #b45309; color: #b45309; }
+.content { white-space: pre-wrap; overflow-wrap: anywhere; }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+label.inline { font-weight: 400; margin: 4px 0; }
+input:not([type]), input[type=email], input[type=password], input[type=search], input[type=file], textarea {
+  width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff;
+}
+textarea { min-height: 280px; }
+button, .button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer; text-decoration: none; }
+button.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+button.danger { background: #b91c1c; }
+button:disabled { opacity: 0.6; cursor: wait; }
+.error { background: #fef2f2; border: 1px solid #b91c1c; color: #7f1d1d; border-radius: 6px; padding: 10px; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px; vertical-align: top; }
